@@ -11,7 +11,7 @@ import pandas as pd
 import joblib
 from sklearn.metrics import r2_score, mean_squared_error
 from source import preProcessing
-
+import datetime
 
 def predict_func(testFile, model='./model/rf_model.pkl'):
     """
@@ -50,6 +50,10 @@ def predict_func(testFile, model='./model/rf_model.pkl'):
     })
 
     # Save the submission dataframe to a csv file
-    submission.to_csv('./data/output/predictions'+str(datetime.datetime.now())+'.csv', index=False)
+    #submission.to_csv('./data/output/predictions'+str(datetime.datetime.now())+'.csv', index=False)
+
+
+    timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")  # Format valide pour un fichier
+    submission.to_csv(f'./data/output/predictions_{timestamp}.csv', index=False)
 
     print("\nOutput saved as submission.csv")

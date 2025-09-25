@@ -1,0 +1,3 @@
+(base) C:\Users\hp\Downloads\battery_SOC>conda activate battery-new
+
+(base) CUsershpDownloadsbattery_SOCconda activate battery-new
